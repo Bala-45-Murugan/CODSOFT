@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bala Murugan S — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            primary: '#06b6d4',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { scroll-behavior: smooth; }
+
+    body {
+      background-color: #080c10;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+
+    /* Glow blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    /* Card styles */
+    .card {
+      background-color: #0f1923;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 0.75rem;
+    }
+
+    .card:hover { border-color: rgba(255,255,255,0.1); }
+
+    /* Sticky nav */
+    nav {
+      background-color: rgba(8,12,16,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Muted text */
+    .muted { color: #94a3b8; }
+
+    /* Primary cyan */
+    .text-cyan { color: #06b6d4; }
+    .border-cyan { border-color: #06b6d4; }
+    .bg-cyan { background-color: #06b6d4; }
+    .bg-cyan-10 { background-color: rgba(6,182,212,0.1); }
+    .bg-cyan-20 { background-color: rgba(6,182,212,0.2); }
+
+    /* Section divider */
+    .section-alt { background-color: rgba(255,255,255,0.015); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+    /* Skill cards */
+    .skill-card {
+      background-color: #0f1923;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 0.75rem;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: border-color 0.2s;
+      cursor: default;
+    }
+    .skill-card:hover { border-color: rgba(6,182,212,0.5); }
+    .skill-card svg { color: #94a3b8; transition: color 0.2s; margin-bottom: 1rem; }
+    .skill-card:hover svg { color: #06b6d4; }
+
+    /* Tag pill */
+    .tag { background-color: rgba(255,255,255,0.05); border-radius: 9999px; padding: 0.25rem 0.75rem; font-size: 0.75rem; color: #94a3b8; }
+
+    /* Animate on scroll */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* Pulse dot */
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+    .pulse { animation: pulse 1.5s ease-in-out infinite; }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(90deg, #06b6d4, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Nav link hover */
+    nav a { transition: color 0.2s; }
+    nav a:hover { color: #fff; }
+
+    /* Btn styles */
+    .btn-primary {
+      background-color: #06b6d4;
+      color: #000;
+      padding: 0.75rem 1.75rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background-color 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background-color: #0891b2; transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #e2e8f0;
+      padding: 0.75rem 1.75rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background-color 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+    .btn-outline:hover { background-color: rgba(255,255,255,0.05); transform: translateY(-1px); }
+
+    /* Contact card hover */
+    .contact-card {
+      background-color: #080c10;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: border-color 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .contact-card:hover { border-color: rgba(6,182,212,0.5); }
+    .contact-icon {
+      width: 3rem; height: 3rem;
+      border-radius: 50%;
+      background-color: rgba(6,182,212,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: #06b6d4;
+      margin-bottom: 1rem;
+      transition: transform 0.2s;
+    }
+    .contact-card:hover .contact-icon { transform: scale(1.1); }
+
+    /* Social icon */
+    .social-icon {
+      width: 2.5rem; height: 2.5rem;
+      border-radius: 50%;
+      background-color: #0f1923;
+      border: 1px solid rgba(255,255,255,0.05);
+      display: flex; align-items: center; justify-content: center;
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .social-icon:hover { color: #06b6d4; border-color: rgba(6,182,212,0.5); }
+
+    /* Mobile menu */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+
+    /* Hamburger */
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #e2e8f0; border-radius: 2px; }
+    @media (max-width: 768px) { .hamburger { display: flex; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;">
+  <nav class="max-w-none">
+    <div style="max-width:72rem;margin:0 auto;padding:0 1.5rem;height:4rem;display:flex;align-items:center;justify-content:space-between;">
+      <a href="#" class="font-display font-bold text-xl text-white flex items-center gap-1" style="text-decoration:none;">
+        <span class="text-cyan">&lt;</span>BalaMurugan.<span class="text-cyan">/&gt;</span>
+      </a>
+      <div style="display:flex;gap:2rem;align-items:center;" class="hidden-mobile" id="desktop-nav">
+        <a href="#about" class="muted text-sm font-medium">About</a>
+        <a href="#skills" class="muted text-sm font-medium">Skills</a>
+        <a href="#projects" class="muted text-sm font-medium">Projects</a>
+        <a href="#experience" class="muted text-sm font-medium">Experience</a>
+        <a href="#contact" class="muted text-sm font-medium">Contact</a>
+      </div>
+      <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" style="flex-direction:column;padding:1rem 1.5rem 1.5rem;gap:1rem;border-top:1px solid rgba(255,255,255,0.05);">
+      <a href="#about" class="muted text-sm" onclick="toggleMenu()">About</a>
+      <a href="#skills" class="muted text-sm" onclick="toggleMenu()">Skills</a>
+      <a href="#projects" class="muted text-sm" onclick="toggleMenu()">Projects</a>
+      <a href="#experience" class="muted text-sm" onclick="toggleMenu()">Experience</a>
+      <a href="#contact" class="muted text-sm" onclick="toggleMenu()">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main style="padding-top:4rem;">
+
+  <!-- HERO -->
+  <section style="min-height:90vh;display:flex;align-items:center;position:relative;overflow:hidden;">
+    <div class="blob" style="width:28rem;height:28rem;background:rgba(6,182,212,0.18);top:20%;left:20%;"></div>
+    <div class="blob" style="width:24rem;height:24rem;background:rgba(6,182,212,0.09);bottom:20%;right:20%;filter:blur(100px);"></div>
+    <div style="max-width:72rem;margin:0 auto;padding:0 1.5rem;width:100%;position:relative;z-index:1;">
+      <div style="max-width:42rem;">
+        <div class="reveal" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.25rem 0.75rem;border-radius:9999px;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.2);color:#06b6d4;font-size:0.875rem;font-weight:500;margin-bottom:1.5rem;">
+          <span class="pulse" style="width:0.5rem;height:0.5rem;border-radius:50%;background:#06b6d4;"></span>
+          Available for work
+        </div>
+        <h1 class="font-display reveal reveal-delay-1" style="font-size:clamp(2.5rem,8vw,5rem);font-weight:700;line-height:1.1;margin-bottom:1.5rem;">
+          Crafting robust <span class="gradient-text">backend</span> architectures.
+        </h1>
+        <p class="muted reveal reveal-delay-2" style="font-size:1.125rem;line-height:1.8;margin-bottom:2.5rem;max-width:36rem;">
+          Hi, I'm Bala Murugan S. An ambitious Information Technology student specializing in backend development, database management, and scalable systems.
+        </p>
+        <div class="reveal reveal-delay-3" style="display:flex;flex-wrap:wrap;gap:1rem;">
+          <a href="#contact" class="btn-primary">
+            Hire Me
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <button onclick="downloadResume()" class="btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Resume
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section-alt" style="padding:6rem 0;">
+    <div style="max-width:72rem;margin:0 auto;padding:0 1.5rem;">
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start;" class="about-grid">
+        <!-- Photo -->
+        <div class="reveal" style="position:relative;">
+          <div style="aspect-ratio:4/5;border-radius:0.75rem;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#0f1923;">
+            <img src="bala-photo.jpeg" alt="Bala Murugan S" style="width:100%;height:100%;object-fit:cover;filter:grayscale(15%);transition:filter 0.5s;" onmouseover="this.style.filter='grayscale(0%)'" onmouseout="this.style.filter='grayscale(15%)'"/>
+          </div>
+        </div>
+        <!-- Bio -->
+        <div class="reveal reveal-delay-2" style="display:flex;flex-direction:column;gap:2rem;">
+          <div>
+            <h2 class="font-display" style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;margin-bottom:1rem;">About Me</h2>
+            <p class="muted" style="font-size:1.05rem;line-height:1.9;">
+              I am a B.Tech Information Technology student at National Engineering College, Kovilpatti. My journey in tech is driven by a deep curiosity about how systems work under the hood. I specialize in building efficient, reliable backend architectures and have a strong foundation in core computer science principles.
+            </p>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+            <div class="card" style="padding:1.5rem;">
+              <p class="text-cyan" style="font-size:0.8rem;font-weight:600;margin-bottom:0.4rem;">Expected 2028</p>
+              <p style="font-weight:700;margin-bottom:0.25rem;">B.Tech IT</p>
+              <p class="muted" style="font-size:0.85rem;">National Engineering College</p>
+              <p class="muted" style="font-size:0.85rem;">Kovilpatti</p>
+              <p style="font-size:0.9rem;font-weight:600;margin-top:0.75rem;">CGPA: 7.7</p>
+            </div>
+            <div class="card" style="padding:1.5rem;">
+              <p class="text-cyan" style="font-size:0.8rem;font-weight:600;margin-bottom:0.4rem;">Completed 2024</p>
+              <p style="font-weight:700;margin-bottom:0.25rem;">Higher Secondary</p>
+              <p class="muted" style="font-size:0.85rem;">Kongu Vellalar Matric HSS</p>
+              <p class="muted" style="font-size:0.85rem;">Perundurai</p>
+              <p style="font-size:0.9rem;font-weight:600;margin-top:0.75rem;">Score: 81%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" style="padding:6rem 0;">
+    <div style="max-width:72rem;margin:0 auto;padding:0 1.5rem;">
+      <div class="reveal" style="text-align:center;margin-bottom:4rem;">
+        <h2 class="font-display" style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;margin-bottom:1rem;">Technical Arsenal</h2>
+        <p class="muted">Tools and technologies I use to build robust applications.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;">
+
+        <div class="skill-card reveal reveal-delay-1">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span style="font-weight:600;font-size:0.9rem;">C / C++</span>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-2">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span style="font-weight:600;font-size:0.9rem;">Java</span>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-3">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span style="font-weight:600;font-size:0.9rem;">SQL &amp; PL/SQL</span>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-4">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span style="font-weight:600;font-size:0.9rem;">Backend Dev</span>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-5">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12s2.545-5 7-5c4.454 0 7 5 7 5s-2.546 5-7 5c-4.455 0-7-5-7-5z"/><circle cx="12" cy="12" r="2"/></svg>
+          <span style="font-weight:600;font-size:0.9rem;">Spring Boot</span>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-1">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <span style="font-weight:600;font-size:0.9rem;">OOP</span>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-2">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          <span style="font-weight:600;font-size:0.9rem;">AI Fundamentals</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section-alt" style="padding:6rem 0;">
+    <div style="max-width:72rem;margin:0 auto;padding:0 1.5rem;">
+      <div class="reveal" style="margin-bottom:4rem;">
+        <h2 class="font-display" style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;margin-bottom:0.75rem;">Featured Projects</h2>
+        <p class="muted">Things I've built to sharpen my skills and solve real problems.</p>
+      </div>
+
+      <!-- Project 1 -->
+      <div class="card reveal" style="padding:2.5rem;margin-bottom:2rem;border-radius:1rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.12)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'">
+        <div>
+          <p class="text-cyan" style="font-size:0.8rem;font-weight:600;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.05em;">Team Lead &bull; Web App</p>
+          <h3 class="font-display" style="font-size:1.4rem;font-weight:700;margin-bottom:1rem;transition:color 0.2s;">Sports Team Management System</h3>
+          <p class="muted" style="line-height:1.8;margin-bottom:1.5rem;font-size:0.95rem;">
+            A comprehensive full-stack application for managing sports teams, player records, and schedules. Led the team in designing and developing the complete backend using Spring Boot and Java with secure REST endpoints.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">REST API</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+        <div style="aspect-ratio:16/9;border-radius:0.75rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="card reveal reveal-delay-2" style="padding:2.5rem;border-radius:1rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.12)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'">
+        <div style="aspect-ratio:16/9;border-radius:0.75rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;order:1;">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        </div>
+        <div style="order:2;">
+          <p class="text-cyan" style="font-size:0.8rem;font-weight:600;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.05em;">Team Project &bull; Console App</p>
+          <h3 class="font-display" style="font-size:1.4rem;font-weight:700;margin-bottom:1rem;">Zoo Management System</h3>
+          <p class="muted" style="line-height:1.8;margin-bottom:1.5rem;font-size:0.95rem;">
+            An Object-Oriented console application in C++ to efficiently manage zoo records, animal data, and staff operations. Focused on clean OOP architecture, memory management, and file I/O operations.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span class="tag">C++</span>
+            <span class="tag">OOP</span>
+            <span class="tag">File I/O</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & ACHIEVEMENTS -->
+  <section id="experience" style="padding:6rem 0;">
+    <div style="max-width:72rem;margin:0 auto;padding:0 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;" class="exp-grid">
+
+      <!-- Left: Experience + Certs -->
+      <div class="reveal">
+        <h2 class="font-display" style="font-size:1.5rem;font-weight:700;margin-bottom:2rem;display:flex;align-items:center;gap:0.75rem;">
+          <span style="width:2rem;height:2px;background:#06b6d4;display:inline-block;"></span>
+          Experience &amp; Certs
+        </h2>
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+          <div class="card" style="padding:1.5rem;border-left:2px solid #06b6d4;">
+            <p class="text-cyan" style="font-size:0.8rem;font-weight:600;margin-bottom:0.25rem;">1 Month Online Internship</p>
+            <h4 style="font-weight:700;font-size:1.05rem;margin-bottom:0.25rem;">AI Intern</h4>
+            <p class="muted" style="font-size:0.875rem;">Pinnacle Labs</p>
+            <p class="muted" style="font-size:0.82rem;margin-top:0.5rem;">Gained exposure to AI concepts, problem-solving approaches, and practical learning experience.</p>
+          </div>
+
+          <div class="card" style="padding:1.5rem;">
+            <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
+              <span style="width:0.6rem;height:0.6rem;border-radius:50%;background:#3b82f6;flex-shrink:0;"></span>
+              <h4 style="font-weight:700;font-size:0.95rem;">Internet of Things</h4>
+            </div>
+            <p class="muted" style="font-size:0.85rem;">NPTEL Certification</p>
+          </div>
+
+          <div class="card" style="padding:1.5rem;">
+            <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
+              <span style="width:0.6rem;height:0.6rem;border-radius:50%;background:#a855f7;flex-shrink:0;"></span>
+              <h4 style="font-weight:700;font-size:0.95rem;">Object Oriented System Development</h4>
+            </div>
+            <p class="muted" style="font-size:0.85rem;">NPTEL Certification &mdash; Using UML, Java and Patterns</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: Achievement -->
+      <div class="reveal reveal-delay-2">
+        <h2 class="font-display" style="font-size:1.5rem;font-weight:700;margin-bottom:2rem;display:flex;align-items:center;gap:0.75rem;">
+          <span style="width:2rem;height:2px;background:#06b6d4;display:inline-block;"></span>
+          Achievements
+        </h2>
+        <div style="padding:2.5rem;background:rgba(6,182,212,0.04);border:1px solid rgba(6,182,212,0.2);border-radius:1rem;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:0;right:0;padding:1.5rem;opacity:0.08;">
+            <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div style="position:relative;z-index:1;">
+            <div style="display:inline-block;padding:0.2rem 0.75rem;background:rgba(6,182,212,0.2);color:#06b6d4;font-size:0.75rem;font-weight:700;border-radius:9999px;margin-bottom:1rem;letter-spacing:0.05em;">
+              2nd Place Winner
+            </div>
+            <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:0.5rem;">Code Mantra Coding Competition</h3>
+            <p class="muted" style="font-size:0.9rem;margin-bottom:1rem;">Nexus '25 &mdash; Kongu Engineering College, Perundurai, Erode</p>
+            <p style="color:rgba(255,255,255,0.65);font-size:0.875rem;line-height:1.7;">
+              Demonstrated advanced problem-solving skills and algorithmic thinking in a competitive environment. Organized by the Mechatronics Department.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding:6rem 0;background:#0f1923;border-top:1px solid rgba(255,255,255,0.05);">
+    <div style="max-width:52rem;margin:0 auto;padding:0 1.5rem;text-align:center;">
+      <h2 class="font-display reveal" style="font-size:clamp(2rem,5vw,3.5rem);font-weight:700;margin-bottom:1.25rem;">Let's Connect.</h2>
+      <p class="muted reveal reveal-delay-1" style="font-size:1.05rem;line-height:1.8;margin-bottom:3rem;max-width:34rem;margin-left:auto;margin-right:auto;">
+        Currently looking for new opportunities and open to backend development roles, internships, or exciting projects.
+      </p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:3rem;" class="contact-grid reveal reveal-delay-2">
+
+        <a href="mailto:bala2006rohit45@gmail.com" class="contact-card">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <span style="font-weight:600;font-size:0.875rem;margin-bottom:0.25rem;">Email</span>
+          <span class="muted" style="font-size:0.75rem;word-break:break-all;">bala2006rohit45@gmail.com</span>
+        </a>
+
+        <a href="tel:9362885141" class="contact-card">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <span style="font-weight:600;font-size:0.875rem;margin-bottom:0.25rem;">Phone</span>
+          <span class="muted" style="font-size:0.75rem;">+91 9362885141</span>
+        </a>
+
+        <div class="contact-card" style="cursor:default;">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <span style="font-weight:600;font-size:0.875rem;margin-bottom:0.25rem;">Location</span>
+          <span class="muted" style="font-size:0.75rem;">Tirunelveli, Tamil Nadu</span>
+        </div>
+
+      </div>
+
+      <div class="reveal reveal-delay-3">
+        <a href="mailto:bala2006rohit45@gmail.com" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.875rem 2rem;background:#fff;color:#000;border-radius:0.5rem;font-weight:700;font-size:0.95rem;text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+          Send a Message
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer style="padding:2rem 0;border-top:1px solid rgba(255,255,255,0.05);background:#080c10;">
+  <div style="max-width:72rem;margin:0 auto;padding:0 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+    <p class="muted" style="font-size:0.85rem;">&copy; <span id="year"></span> Bala Murugan S. All rights reserved.</p>
+    <div style="display:flex;gap:0.75rem;">
+      <a href="https://www.linkedin.com/in/bala-murugan-s-5029a1340" target="_blank" rel="noreferrer" class="social-icon" title="LinkedIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <a href="#" class="social-icon" title="GitHub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // PDF Resume Download
+  function downloadResume() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const pageW = 210;
+    const margin = 18;
+    const contentW = pageW - margin * 2;
+    let y = 0;
+
+    const cyan  = [6, 182, 212];
+    const dark  = [15, 23, 42];
+    const muted = [100, 116, 139];
+    const white = [255, 255, 255];
+
+    // Header band
+    doc.setFillColor(...dark);
+    doc.rect(0, 0, pageW, 44, 'F');
+    doc.setFillColor(...cyan);
+    doc.rect(0, 42, pageW, 2, 'F');
+
+    doc.setTextColor(...white);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(24);
+    doc.text('BALA MURUGAN S', margin, 18);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(...cyan);
+    doc.text('Backend Developer  |  B.Tech Information Technology', margin, 26);
+
+    doc.setTextColor(180, 200, 220);
+    doc.setFontSize(8.5);
+    doc.text('Tirunelveli, Tamil Nadu  |  +91 9362885141  |  bala2006rohit45@gmail.com  |  linkedin.com/in/bala-murugan-s-5029a1340', margin, 35);
+
+    y = 52;
+
+    function sectionTitle(title) {
+      doc.setFillColor(...cyan);
+      doc.rect(margin, y, 4, 5, 'F');
+      doc.setTextColor(...dark);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.text(title, margin + 7, y + 4);
+      doc.setDrawColor(...cyan);
+      doc.setLineWidth(0.3);
+      doc.line(margin, y + 6.5, margin + contentW, y + 6.5);
+      y += 11;
+    }
+
+    function bodyText(text, indent, bold) {
+      indent = indent || 0; bold = bold || false;
+      doc.setFont('helvetica', bold ? 'bold' : 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...dark);
+      const lines = doc.splitTextToSize(text, contentW - indent);
+      doc.text(lines, margin + indent, y);
+      y += lines.length * 5.2;
+    }
+
+    function mutedText(text, indent) {
+      indent = indent || 0;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(...muted);
+      const lines = doc.splitTextToSize(text, contentW - indent);
+      doc.text(lines, margin + indent, y);
+      y += lines.length * 4.8;
+    }
+
+    function bullet(text) {
+      doc.setFillColor(...cyan);
+      doc.circle(margin + 2.5, y - 1.2, 1, 'F');
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...dark);
+      const lines = doc.splitTextToSize(text, contentW - 8);
+      doc.text(lines, margin + 7, y);
+      y += lines.length * 5.2;
+    }
+
+    function gap(n) { y += (n || 3); }
+
+    sectionTitle('CAREER OBJECTIVE');
+    bodyText('Motivated and detail-oriented Information Technology student with a strong interest in Backend Development and software engineering. Skilled in programming languages such as C, C++, Java, SQL, and PL/SQL. Seeking opportunities to apply technical knowledge, improve problem-solving skills, and contribute to innovative software projects.');
+    gap(4);
+
+    sectionTitle('EDUCATION');
+    bodyText('National Engineering College, Kovilpatti', 0, true);
+    mutedText('B.Tech in Information Technology  |  Expected Graduation: 2028  |  CGPA: 7.7');
+    gap(3);
+    bodyText('Kongu Vellalar Matriculation Higher Secondary School, Perundurai', 0, true);
+    mutedText('Higher Secondary Education  |  Year of Completion: 2024  |  Percentage: 81%');
+    gap(4);
+
+    sectionTitle('TECHNICAL SKILLS');
+    const skills = ['C Programming', 'C++', 'Java', 'SQL', 'PL/SQL', 'Backend Development Fundamentals', 'Artificial Intelligence Fundamentals'];
+    const half = Math.ceil(skills.length / 2);
+    const startY = y;
+    skills.slice(0, half).forEach(s => bullet(s));
+    const leftY = y;
+    y = startY;
+    skills.slice(half).forEach(s => {
+      doc.setFillColor(...cyan);
+      doc.circle(margin + contentW / 2 + 2.5, y - 1.2, 1, 'F');
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...dark);
+      doc.text(s, margin + contentW / 2 + 7, y);
+      y += 5.2;
+    });
+    y = Math.max(leftY, y);
+    gap(4);
+
+    sectionTitle('PROJECTS');
+    bodyText('Sports Team Management System', 0, true);
+    mutedText('Tech Stack: Java, Spring Boot, REST API, SQL');
+    bullet('Developed a Sports Team Management web application using Spring Boot and Java.');
+    bullet('Led the team in designing and developing the website and backend functionalities.');
+    gap(3);
+    bodyText('Zoo Management System', 0, true);
+    mutedText('Tech Stack: C++, OOP');
+    bullet('Developed a console-based application using Object-Oriented Programming concepts in C++.');
+    bullet('Worked collaboratively as part of a team to manage zoo records and operations.');
+    gap(4);
+
+    sectionTitle('INTERNSHIP EXPERIENCE');
+    bodyText('Artificial Intelligence Intern — Pinnacle Labs', 0, true);
+    mutedText('1-Month Online Internship');
+    bullet('Successfully completed a 1-month online internship in the domain of Artificial Intelligence.');
+    bullet('Gained exposure to AI concepts, problem-solving approaches, and practical learning experience.');
+    gap(4);
+
+    sectionTitle('CERTIFICATIONS');
+    bullet('Internet of Things — NPTEL');
+    bullet('Object Oriented System Development Using UML, Java and Patterns — NPTEL');
+    gap(4);
+
+    sectionTitle('ACHIEVEMENTS');
+    bullet("Secured 2nd Place in the Code Mantra Coding Competition at Nexus '25, conducted by the Mechatronics Department, Kongu Engineering College, Perundurai, Erode.");
+    gap(4);
+
+    sectionTitle('LANGUAGES & STRENGTHS');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor(...dark);
+    doc.text('Languages Known:', margin, y);
+    y += 5.2;
+    mutedText('Tamil, English');
+    gap(2);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor(...dark);
+    doc.text('Strengths:', margin, y);
+    y += 5.2;
+    mutedText('Problem-solving mindset  |  Quick learner  |  Team collaboration  |  Strong interest in backend technologies');
+
+    doc.save('Bala_Murugan_S_Resume.pdf');
+  }
+
+  // Mobile menu
+  function toggleMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('open');
+  }
+
+  // Scroll reveal with IntersectionObserver
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Trigger hero reveals immediately
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      setTimeout(() => el.classList.add('visible'), 100);
+    }
+  });
+
+  // Responsive grid fix for smaller screens
+  function handleResize() {
+    const aboutGrid = document.querySelector('.about-grid');
+    const expGrid = document.querySelector('.exp-grid');
+    const projGrids = document.querySelectorAll('.card[style*="grid-template-columns"]');
+    const contactGrid = document.querySelector('.contact-grid');
+
+    if (window.innerWidth < 768) {
+      if (aboutGrid) aboutGrid.style.gridTemplateColumns = '1fr';
+      if (expGrid) expGrid.style.gridTemplateColumns = '1fr';
+      if (contactGrid) contactGrid.style.gridTemplateColumns = '1fr';
+      projGrids.forEach(g => g.style.gridTemplateColumns = '1fr');
+    } else {
+      if (aboutGrid) aboutGrid.style.gridTemplateColumns = '1fr 2fr';
+      if (expGrid) expGrid.style.gridTemplateColumns = '1fr 1fr';
+      if (contactGrid) contactGrid.style.gridTemplateColumns = 'repeat(3,1fr)';
+    }
+  }
+  handleResize();
+  window.addEventListener('resize', handleResize);
+
+  // Nav active highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? '#fff' : '';
+    });
+  });
+</script>
+</body>
+</html>

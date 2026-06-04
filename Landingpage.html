@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rohit Sharma – The Hitman</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:#080c14;color:#f0ead6;overflow-x:hidden;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#080c14;}
+::-webkit-scrollbar-thumb{background:rgba(245,158,11,.4);border-radius:99px;}
+@keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-40px);}to{opacity:1;transform:translateX(0);}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 30px rgba(245,158,11,.35);}50%{box-shadow:0 0 60px rgba(245,158,11,.65);}}
+.shimmer{background:linear-gradient(90deg,#f59e0b,#fde68a,#f59e0b);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.1rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s ease;}
+nav.scrolled{background:rgba(8,12,20,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(245,158,11,.12);}
+.logo{display:flex;align-items:center;gap:.75rem;}
+.logo-circle{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-weight:900;color:#080c14;font-size:.95rem;}
+.logo-text{font-weight:800;font-size:1.15rem;letter-spacing:-.03em;}
+.logo-text span{color:#f59e0b;}
+.nav-links{display:flex;gap:2.5rem;}
+.nav-links a{color:rgba(240,234,214,.6);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:#f59e0b;}
+/* HERO */
+.hero{min-height:100vh;background:radial-gradient(ellipse 80% 60% at 65% 40%,rgba(245,158,11,.14) 0%,transparent 70%),radial-gradient(ellipse 50% 70% at 20% 80%,rgba(59,130,246,.07) 0%,transparent 60%),linear-gradient(160deg,#080c14 0%,#0d1220 60%,#080c14 100%);display:flex;align-items:center;padding:0 3rem;position:relative;overflow:hidden;}
+.hero-num{position:absolute;right:-3rem;top:50%;transform:translateY(-50%);font-size:clamp(10rem,28vw,22rem);font-weight:900;color:rgba(245,158,11,.04);line-height:1;user-select:none;letter-spacing:-.05em;pointer-events:none;}
+.hero-ring{position:absolute;border-radius:50%;top:50%;right:25%;transform:translateY(-50%);pointer-events:none;}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding-top:5rem;}
+.hero-left{animation:fadeInLeft .9s ease forwards;}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(245,158,11,.05));border:1px solid rgba(245,158,11,.35);border-radius:9999px;padding:.45rem 1.1rem;font-size:.78rem;font-weight:700;color:#f59e0b;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.75rem;}
+h1{font-size:clamp(3.5rem,7.5vw,6.5rem);font-weight:900;line-height:1;letter-spacing:-.04em;margin:0 0 1rem;}
+.hero-desc{font-size:1.05rem;line-height:1.8;color:rgba(240,234,214,.55);max-width:500px;margin-bottom:2.25rem;}
+.hero-desc strong{color:#f59e0b;}
+.mini-stats{display:flex;gap:2.5rem;margin-bottom:2.5rem;flex-wrap:wrap;}
+.ms-val{font-size:2.25rem;font-weight:900;color:#f59e0b;line-height:1;}
+.ms-lbl{font-size:.75rem;color:rgba(240,234,214,.4);margin-top:.25rem;text-transform:uppercase;letter-spacing:.06em;}
+.btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-p{background:linear-gradient(135deg,#f59e0b,#d97706);color:#080c14;font-weight:700;padding:.9rem 2rem;border-radius:9999px;text-decoration:none;font-size:.95rem;transition:all .3s;animation:pulseGlow 3s ease-in-out infinite;display:inline-block;}
+.btn-p:hover{transform:scale(1.04);}
+.btn-s{background:transparent;color:#f59e0b;font-weight:600;padding:.9rem 2rem;border-radius:9999px;border:1.5px solid rgba(245,158,11,.4);text-decoration:none;font-size:.95rem;transition:all .3s;display:inline-block;}
+.btn-s:hover{border-color:#f59e0b;background:rgba(245,158,11,.08);}
+/* PHOTO */
+.photo-wrap{animation:fadeInRight 1s ease forwards;display:flex;justify-content:center;align-items:center;}
+.photo-outer{position:relative;}
+.photo-glow{position:absolute;inset:-3px;border-radius:24px;background:linear-gradient(135deg,#f59e0b,rgba(245,158,11,.3),transparent,rgba(245,158,11,.2),#f59e0b);z-index:0;}
+.photo-r1{position:absolute;inset:-8px;border-radius:28px;border:1px solid rgba(245,158,11,.2);z-index:0;}
+.photo-r2{position:absolute;inset:-16px;border-radius:32px;border:1px solid rgba(245,158,11,.08);z-index:0;}
+.photo-frame{width:clamp(280px,36vw,460px);height:clamp(340px,44vw,560px);border-radius:22px;overflow:hidden;position:relative;z-index:1;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 60px rgba(245,158,11,.2);}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:top center;}
+.photo-fade{position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top,rgba(8,12,20,.9) 0%,transparent 100%);}
+.jersey-tag{position:absolute;bottom:20px;left:20px;background:rgba(245,158,11,.95);color:#080c14;border-radius:12px;padding:.5rem .9rem;font-weight:900;font-size:1.1rem;z-index:2;}
+.chip{position:absolute;background:rgba(8,12,20,.9);border-radius:14px;padding:.75rem 1rem;text-align:center;backdrop-filter:blur(12px);z-index:2;}
+.chip-val{font-size:1.6rem;font-weight:900;line-height:1;}
+.chip-lbl{font-size:.65rem;color:rgba(240,234,214,.5);text-transform:uppercase;letter-spacing:.05em;}
+/* TICKER */
+.ticker{background:linear-gradient(90deg,#f59e0b,#fbbf24,#f59e0b);padding:.85rem 2rem;text-align:center;font-weight:700;color:#080c14;font-size:.95rem;letter-spacing:.02em;transition:opacity .3s;}
+/* SECTIONS */
+section{padding:7rem 3rem;}
+.bg-dark{background:#0a0e18;}
+.bg-darker{background:#080c14;}
+.sec-head{text-align:center;margin-bottom:4rem;}
+.sec-lbl{color:#f59e0b;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin-bottom:.75rem;}
+.sec-title{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;letter-spacing:-.03em;margin:0;}
+/* STATS GRID */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto;}
+.stat-card{background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(15,20,35,.9));border:1px solid rgba(245,158,11,.18);border-radius:20px;padding:2rem 1.5rem;text-align:center;transition:all .3s ease;cursor:default;}
+.stat-card:hover{transform:translateY(-6px);border-color:rgba(245,158,11,.5);box-shadow:0 24px 48px rgba(0,0,0,.4),0 0 30px rgba(245,158,11,.15);}
+.stat-icon{font-size:2.25rem;margin-bottom:1rem;}
+.stat-val{font-size:2.5rem;font-weight:900;color:#f59e0b;line-height:1;margin-bottom:.4rem;}
+.stat-name{font-weight:700;font-size:.95rem;color:#f0ead6;margin-bottom:.2rem;}
+.stat-sub{font-size:.72rem;color:rgba(240,234,214,.35);text-transform:uppercase;letter-spacing:.05em;}
+/* RECORDS */
+.rec-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.rec-left{position:sticky;top:6rem;}
+.rec-desc{color:rgba(240,234,214,.5);line-height:1.8;font-size:1rem;margin-bottom:2rem;}
+.rec-photo{border-radius:20px;overflow:hidden;height:200px;border:1px solid rgba(245,158,11,.2);box-shadow:0 20px 50px rgba(0,0,0,.5);}
+.rec-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;}
+.rec-list{display:flex;flex-direction:column;gap:1rem;}
+.rec-item{background:rgba(15,20,35,.8);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:1.25rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:all .3s ease;cursor:default;}
+.rec-emoji{font-size:1.5rem;flex-shrink:0;margin-top:2px;}
+.rec-title{font-weight:700;font-size:.9rem;color:#f0ead6;margin-bottom:.2rem;}
+.rec-val{font-size:.82rem;font-weight:600;}
+/* TIMELINE */
+.tl-wrap{max-width:900px;margin:0 auto;}
+.tl{display:flex;flex-direction:column;}
+.tl-item{display:flex;gap:1.5rem;align-items:flex-start;padding-bottom:2rem;position:relative;}
+.tl-line-v{position:absolute;left:47px;top:44px;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(245,158,11,.4),rgba(245,158,11,.1));}
+.tl-yr{flex-shrink:0;width:96px;background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(245,158,11,.05));border:1px solid rgba(245,158,11,.3);border-radius:12px;padding:.6rem;text-align:center;font-weight:900;color:#f59e0b;font-size:1.05rem;position:relative;z-index:1;}
+.tl-body{flex:1;background:rgba(15,20,35,.8);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.tl-txt{margin:0;color:rgba(240,234,214,.8);font-size:.95rem;line-height:1.6;flex:1;}
+.tl-tag{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:#f59e0b;border-radius:9999px;padding:.2rem .7rem;font-size:.72rem;font-weight:700;white-space:nowrap;text-transform:uppercase;letter-spacing:.05em;}
+/* ACHIEVEMENTS */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem;max-width:1200px;margin:0 auto;}
+.ach-card{background:rgba(15,20,35,.9);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:2rem 1.75rem;transition:all .3s ease;cursor:default;}
+.ach-card:hover{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.06);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4);}
+.ach-emoji{font-size:2.5rem;margin-bottom:1rem;}
+.ach-name{font-weight:800;font-size:.95rem;color:#f0ead6;margin-bottom:.35rem;}
+.ach-sub{font-size:.8rem;color:rgba(240,234,214,.4);}
+/* QUOTE */
+.quote-banner{position:relative;overflow:hidden;min-height:380px;display:flex;align-items:center;}
+.q-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.15;filter:blur(2px);}
+.q-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,158,11,.18) 0%,rgba(8,12,20,.98) 50%,rgba(8,12,20,1) 100%);}
+.q-inner{position:relative;z-index:2;max-width:800px;margin:0 auto;text-align:center;padding:4rem 2rem;}
+.q-mark{font-size:3rem;line-height:1;color:rgba(245,158,11,.3);margin-bottom:1rem;}
+.q-text{font-size:clamp(1.3rem,3vw,2rem);font-weight:600;font-style:italic;line-height:1.5;color:rgba(240,234,214,.95);margin-bottom:1.75rem;}
+.q-attr{display:flex;align-items:center;justify-content:center;gap:.75rem;}
+.q-line{width:40px;height:2px;}
+.q-name{color:#f59e0b;font-weight:800;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;}
+/* FOOTER */
+footer{padding:3rem;background:#050810;border-top:1px solid rgba(255,255,255,.05);}
+.foot-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;}
+.foot-copy{color:rgba(240,234,214,.2);font-size:.8rem;margin:0;}
+.foot-links{display:flex;gap:2rem;}
+.foot-links a{color:rgba(240,234,214,.35);text-decoration:none;font-size:.82rem;transition:color .2s;}
+.foot-links a:hover{color:#f59e0b;}
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;}
+  .photo-wrap{display:none;}
+  .rec-grid{grid-template-columns:1fr;}
+  .rec-left{position:static;}
+  nav{padding:1rem 1.5rem;}
+  .nav-links{gap:1.25rem;}
+  section{padding:5rem 1.5rem;}
+  .hero{padding:0 1.5rem;}
+  footer{padding:2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">
+    <div class="logo-circle">RS</div>
+    <span class="logo-text">Rohit <span>Sharma</span></span>
+  </div>
+  <div class="nav-links">
+    <a href="#stats">Stats</a>
+    <a href="#records">Records</a>
+    <a href="#journey">Journey</a>
+    <a href="#achievements">Achievements</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-num">45</div>
+  <div class="hero-ring" style="width:500px;height:500px;border:1px solid rgba(245,158,11,.06);"></div>
+  <div class="hero-ring" style="width:700px;height:700px;border:1px solid rgba(245,158,11,.04);"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="badge">🏏 India Captain · #45 · The Hitman</div>
+      <h1><span class="shimmer">ROHIT</span><br><span style="color:#f0ead6;">SHARMA</span></h1>
+      <p class="hero-desc">Holder of the <strong>highest ODI score ever made (264)</strong>, the only batsman with <strong>three ODI double centuries</strong>, and the captain who ended India's 11-year ICC drought with back-to-back world titles.</p>
+      <div class="mini-stats">
+        <div><div class="ms-val">31</div><div class="ms-lbl">ODI 100s</div></div>
+        <div><div class="ms-val">264</div><div class="ms-lbl">Highest Score</div></div>
+        <div><div class="ms-val">6×</div><div class="ms-lbl">IPL Champ</div></div>
+      </div>
+      <div class="btns">
+        <a href="#stats" class="btn-p">Explore His Legacy</a>
+        <a href="#journey" class="btn-s">His Journey →</a>
+      </div>
+    </div>
+    <div class="photo-wrap">
+      <div class="photo-outer">
+        <div class="photo-glow"></div>
+        <div class="photo-r1"></div>
+        <div class="photo-r2"></div>
+        <div class="photo-frame">
+          <img src="data:image/jpeg;base64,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" alt="Rohit Sharma - The Hitman"/>
+          <div class="photo-fade"></div>
+          <div class="jersey-tag">#45</div>
+        </div>
+        <div class="chip" style="border:1px solid rgba(245,158,11,.3);top:20px;right:-60px;">
+          <div class="chip-val" style="color:#f59e0b;">264</div>
+          <div class="chip-lbl">Highest ODI</div>
+        </div>
+        <div class="chip" style="border:1px solid rgba(16,185,129,.3);bottom:80px;right:-60px;">
+          <div class="chip-val" style="color:#10b981;">6×</div>
+          <div class="chip-lbl">IPL Champ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" id="ticker">"Pressure is a privilege. It only comes to those who earn it." — Rohit Sharma</div>
+
+<section id="stats" class="bg-dark">
+  <div class="sec-head" style="max-width:1200px;margin:0 auto 4rem;">
+    <p class="sec-lbl">Career Numbers</p>
+    <h2 class="sec-title">Staggering <span class="shimmer">Statistics</span></h2>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-val">11,577</div><div class="stat-name">ODI Runs</div><div class="stat-sub">Career Total</div></div>
+    <div class="stat-card"><div class="stat-icon">💯</div><div class="stat-val">31</div><div class="stat-name">ODI Centuries</div><div class="stat-sub">All Formats</div></div>
+    <div class="stat-card"><div class="stat-icon">🏏</div><div class="stat-val">264</div><div class="stat-name">Highest Score</div><div class="stat-sub">vs Sri Lanka 2014</div></div>
+    <div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-val">4,231</div><div class="stat-name">T20I Runs</div><div class="stat-sub">India Record</div></div>
+    <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-val">6</div><div class="stat-name">IPL Titles</div><div class="stat-sub">Most in IPL History</div></div>
+    <div class="stat-card"><div class="stat-icon">💥</div><div class="stat-val">600+</div><div class="stat-name">Intl. Sixes</div><div class="stat-sub">World Record</div></div>
+  </div>
+</section>
+
+<section id="records" class="bg-darker">
+  <div class="rec-grid">
+    <div class="rec-left">
+      <p class="sec-lbl">Unmatched Feats</p>
+      <h2 class="sec-title" style="margin-bottom:1.5rem;">Records That<br><span style="background:linear-gradient(90deg,#f59e0b,#fde68a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Rewrite History</span></h2>
+      <p class="rec-desc">Numbers that belong to a different universe. Rohit Sharma doesn't just break records — he sets benchmarks that generations will chase.</p>
+      <div class="rec-photo"><img src="data:image/jpeg;base64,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" alt="Rohit Sharma"/></div>
+    </div>
+    <div class="rec-list">
+      <div class="rec-item" onmouseenter="this.style.borderColor='rgba(245,158,11,.4)';this.style.background='rgba(245,158,11,.08)';this.style.transform='translateX(8px)';" onmouseleave="this.style.borderColor='rgba(255,255,255,.06)';this.style.background='rgba(15,20,35,.8)';this.style.transform='translateX(0)';"><span class="rec-emoji">🌍</span><div><div class="rec-title">Highest ODI Score Ever</div><div class="rec-val" style="color:#f59e0b;">264 vs Sri Lanka, 2014</div></div></div>
+      <div class="rec-item" onmouseenter="this.style.borderColor='rgba(16,185,129,.4)';this.style.background='rgba(16,185,129,.06)';this.style.transform='translateX(8px)';" onmouseleave="this.style.borderColor='rgba(255,255,255,.06)';this.style.background='rgba(15,20,35,.8)';this.style.transform='translateX(0)';"><span class="rec-emoji">📈</span><div><div class="rec-title">Only batsman with 3 ODI double centuries</div><div class="rec-val" style="color:#10b981;">264 · 209 · 208*</div></div></div>
+      <div class="rec-item" onmouseenter="this.style.borderColor='rgba(139,92,246,.4)';this.style.background='rgba(139,92,246,.06)';this.style.transform='translateX(8px)';" onmouseleave="this.style.borderColor='rgba(255,255,255,.06)';this.style.background='rgba(15,20,35,.8)';this.style.transform='translateX(0)';"><span class="rec-emoji">🏆</span><div><div class="rec-title">7 World Cup Centuries</div><div class="rec-val" style="color:#8b5cf6;">Joint Most in History</div></div></div>
+      <div class="rec-item" onmouseenter="this.style.borderColor='rgba(239,68,68,.4)';this.style.background='rgba(239,68,68,.06)';this.style.transform='translateX(8px)';" onmouseleave="this.style.borderColor='rgba(255,255,255,.06)';this.style.background='rgba(15,20,35,.8)';this.style.transform='translateX(0)';"><span class="rec-emoji">💥</span><div><div class="rec-title">Most Sixes in International Cricket</div><div class="rec-val" style="color:#ef4444;">600+ across all formats</div></div></div>
+      <div class="rec-item" onmouseenter="this.style.borderColor='rgba(245,158,11,.4)';this.style.background='rgba(245,158,11,.08)';this.style.transform='translateX(8px)';" onmouseleave="this.style.borderColor='rgba(255,255,255,.06)';this.style.background='rgba(15,20,35,.8)';this.style.transform='translateX(0)';"><span class="rec-emoji">🥇</span><div><div class="rec-title">First to 150 T20I matches</div><div class="rec-val" style="color:#f59e0b;">4,231 runs, 5 centuries</div></div></div>
+      <div class="rec-item" onmouseenter="this.style.borderColor='rgba(16,185,129,.4)';this.style.background='rgba(16,185,129,.06)';this.style.transform='translateX(8px)';" onmouseleave="this.style.borderColor='rgba(255,255,255,.06)';this.style.background='rgba(15,20,35,.8)';this.style.transform='translateX(0)';"><span class="rec-emoji">🔴</span><div><div class="rec-title">3 Test centuries in one series</div><div class="rec-val" style="color:#10b981;">vs South Africa, 2019</div></div></div>
+      <div class="rec-item" onmouseenter="this.style.borderColor='rgba(139,92,246,.4)';this.style.background='rgba(139,92,246,.06)';this.style.transform='translateX(8px)';" onmouseleave="this.style.borderColor='rgba(255,255,255,.06)';this.style.background='rgba(15,20,35,.8)';this.style.transform='translateX(0)';"><span class="rec-emoji">👑</span><div><div class="rec-title">Most IPL Titles as captain</div><div class="rec-val" style="color:#8b5cf6;">5 titles with Mumbai Indians</div></div></div>
+      <div class="rec-item" onmouseenter="this.style.borderColor='rgba(239,68,68,.4)';this.style.background='rgba(239,68,68,.06)';this.style.transform='translateX(8px)';" onmouseleave="this.style.borderColor='rgba(255,255,255,.06)';this.style.background='rgba(15,20,35,.8)';this.style.transform='translateX(0)';"><span class="rec-emoji">🌟</span><div><div class="rec-title">Win % as India Captain (all formats)</div><div class="rec-val" style="color:#ef4444;">72.53% — 102 wins in 142 matches</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="bg-dark">
+  <div class="tl-wrap">
+    <div class="sec-head">
+      <p class="sec-lbl">Nagpur to the World</p>
+      <h2 class="sec-title">The <span class="shimmer">Journey</span></h2>
+    </div>
+    <div class="tl">
+      <div class="tl-item"><div class="tl-line-v"></div><div class="tl-yr">1987</div><div class="tl-body"><p class="tl-txt">Born on April 30 in Nagpur, Maharashtra</p><span class="tl-tag">Origin</span></div></div>
+      <div class="tl-item"><div class="tl-line-v"></div><div class="tl-yr">2007</div><div class="tl-body"><p class="tl-txt">International debut — wins T20 World Cup with India</p><span class="tl-tag">Debut</span></div></div>
+      <div class="tl-item"><div class="tl-line-v"></div><div class="tl-yr">2013</div><div class="tl-body"><p class="tl-txt">Reinvented as ODI opener — begins legendary run feast</p><span class="tl-tag">Reinvention</span></div></div>
+      <div class="tl-item"><div class="tl-line-v"></div><div class="tl-yr">2014</div><div class="tl-body"><p class="tl-txt">Smashes 264 — the highest ODI score in history</p><span class="tl-tag">World Record</span></div></div>
+      <div class="tl-item"><div class="tl-line-v"></div><div class="tl-yr">2019</div><div class="tl-body"><p class="tl-txt">5 centuries in one World Cup — another world record</p><span class="tl-tag">Historic</span></div></div>
+      <div class="tl-item"><div class="tl-line-v"></div><div class="tl-yr">2022</div><div class="tl-body"><p class="tl-txt">Appointed full-time India captain across all formats</p><span class="tl-tag">Captain</span></div></div>
+      <div class="tl-item"><div class="tl-line-v"></div><div class="tl-yr">2024</div><div class="tl-body"><p class="tl-txt">Leads India to ICC T20 World Cup — unbeaten campaign</p><span class="tl-tag">Champion</span></div></div>
+      <div class="tl-item"><div class="tl-yr">2025</div><div class="tl-body"><p class="tl-txt">Leads India to ICC Champions Trophy title</p><span class="tl-tag">Dynasty</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements" class="bg-darker">
+  <div class="sec-head" style="max-width:1200px;margin:0 auto 4rem;">
+    <p class="sec-lbl">Honours &amp; Titles</p>
+    <h2 class="sec-title">A Trophy Cabinet <span style="background:linear-gradient(90deg,#f59e0b,#fde68a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Like No Other</span></h2>
+  </div>
+  <div class="ach-grid">
+    <div class="ach-card"><div class="ach-emoji">🥇</div><div class="ach-name">T20 World Cup 2007</div><div class="ach-sub">Winner</div></div>
+    <div class="ach-card"><div class="ach-emoji">🏆</div><div class="ach-name">ICC Champions Trophy 2013</div><div class="ach-sub">Winner</div></div>
+    <div class="ach-card"><div class="ach-emoji">🏅</div><div class="ach-name">IPL — 6 Titles</div><div class="ach-sub">1 with Deccan, 5 as MI Captain</div></div>
+    <div class="ach-card"><div class="ach-emoji">⭐</div><div class="ach-name">Rajiv Gandhi Khel Ratna 2020</div><div class="ach-sub">India's Highest Sport Honour</div></div>
+    <div class="ach-card"><div class="ach-emoji">🎖️</div><div class="ach-name">Padma Shri 2020</div><div class="ach-sub">4th Highest Civilian Award</div></div>
+    <div class="ach-card"><div class="ach-emoji">🥇</div><div class="ach-name">T20 World Cup 2024</div><div class="ach-sub">Captain — Unbeaten Campaign</div></div>
+    <div class="ach-card"><div class="ach-emoji">🏆</div><div class="ach-name">ICC Champions Trophy 2025</div><div class="ach-sub">Captain</div></div>
+    <div class="ach-card"><div class="ach-emoji">🌟</div><div class="ach-name">ICC Cricketer of the Year</div><div class="ach-sub">Multiple Award Seasons</div></div>
+  </div>
+</section>
+
+<div class="quote-banner">
+  <img class="q-bg" src="data:image/jpeg;base64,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" alt=""/>
+  <div class="q-ov"></div>
+  <div class="q-inner">
+    <div class="q-mark">"</div>
+    <p class="q-text">Pressure is a privilege. It only comes to those who earn it.</p>
+    <div class="q-attr">
+      <div class="q-line" style="background:linear-gradient(90deg,transparent,#f59e0b);"></div>
+      <span class="q-name">Rohit Sharma</span>
+      <div class="q-line" style="background:linear-gradient(90deg,#f59e0b,transparent);"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="logo">
+      <div class="logo-circle">RS</div>
+      <div style="margin-left:.75rem;">
+        <div style="font-weight:800;">Rohit Sharma</div>
+        <div style="font-size:.75rem;color:rgba(240,234,214,.35);">The Hitman · Jersey #45</div>
+      </div>
+    </div>
+    <p class="foot-copy">A tribute to India's greatest batting legend</p>
+    <div class="foot-links">
+      <a href="#stats">Stats</a>
+      <a href="#records">Records</a>
+      <a href="#journey">Journey</a>
+      <a href="#achievements">Achievements</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',function(){
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+var quotes=[
+  '"Pressure is a privilege. It only comes to those who earn it." — Rohit Sharma',
+  '"I don't think about what happened before. I just focus on the next ball." — Rohit Sharma',
+  '"When I'm batting well, it doesn't feel like I'm doing much. It just flows." — Rohit Sharma'
+];
+var qi=0;
+setInterval(function(){
+  qi=(qi+1)%quotes.length;
+  var t=document.getElementById('ticker');
+  t.style.opacity='0';
+  setTimeout(function(){t.textContent=quotes[qi];t.style.opacity='1';},300);
+},5000);
+</script>
+</body>
+</html>
